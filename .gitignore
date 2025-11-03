@@ -41,4 +41,8 @@ yarn-error.log*
 next-env.d.ts
 
 dataEstatica.tsx
+variables.tsx
+breackpoints.tsx
+theme.tsx
+app/styles
 

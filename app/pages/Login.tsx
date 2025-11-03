@@ -1,8 +1,7 @@
 "use client";
 import  useAuthStore  from "../components/store/AuthStore";
-import { useEffect,useState } from "react";
+import { useState } from "react";
 
-// Login
 export function Login() {
   const { signIn, isLoading, error } = useAuthStore();
   const [email, setEmail] = useState("");

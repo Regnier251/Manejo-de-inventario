@@ -1,25 +1,15 @@
+import type { ReactNode } from 'react';
 import './globals.css';
-import SideNav from './components/SideNav';
-
-// export const metadata = {
-//   title: 'Inventario',
-//   description: 'Descripción de mi aplicación',
-// };
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <html lang="es">
-      <body>
-        <div className="flex h-screen flex-col md:flex-row md:overflow-hidden">
-          <div className="w-full flex-none md:w-64">
-            <SideNav />
-          </div>
-          <div className="grow p-6 md:overflow-y-auto md:p-12">{children}</div>
-        </div>
+      <body className="min-h-screen bg-zinc-50 text-gray-900 antialiased dark:bg-black dark:text-gray-100">
+        {children}
       </body>
     </html>
   );

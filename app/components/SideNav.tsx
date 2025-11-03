@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
@@ -18,10 +18,6 @@ export default function SideNav() {
     { name: 'Reportes', href: '/report', icon: '📈' },
     { name: 'Configuración', href: '/settings', icon: '⚙️' },
   ];
-
-  useEffect(() => {
-    setIsMenuOpen(false);
-  }, [pathname]);
 
   return (
     <aside className="flex h-full flex-col bg-gray-50 dark:bg-gray-800">
