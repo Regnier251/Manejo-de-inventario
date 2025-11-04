@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useEffect } from 'react';
-import useAuthStore from '../components/store/AuthStore';
+import useAuthStore from '@/lib/stores/auth-store';
 
 export default function AuthLayout({
   children,

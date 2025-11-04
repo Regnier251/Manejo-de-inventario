@@ -2,8 +2,8 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import useAuthStore from '../../components/store/AuthStore';
-import { Login } from '../../pages/Login';
+import useAuthStore from '@/lib/stores/auth-store';
+import { LoginForm } from '@/components/auth/LoginForm';
 
 export default function LoginPage() {
   const { user, isLoading, hasHydrated } = useAuthStore();
@@ -21,5 +21,5 @@ export default function LoginPage() {
     );
   }
 
-  return <Login />;
+  return <LoginForm />;
 }

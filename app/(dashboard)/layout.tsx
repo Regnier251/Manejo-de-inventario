@@ -3,8 +3,8 @@
 import type { ReactNode } from 'react';
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import SideNav from '../components/SideNav';
-import useAuthStore from '../components/store/AuthStore';
+import SideNav from '@/components/navigation/SideNav';
+import useAuthStore from '@/lib/stores/auth-store';
 
 export default function DashboardLayout({
   children,

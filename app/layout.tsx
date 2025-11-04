@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import './globals.css';
+import { Providers } from './providers';
 
 export default function RootLayout({
   children,
@@ -9,7 +10,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body className="min-h-screen bg-zinc-50 text-gray-900 antialiased dark:bg-black dark:text-gray-100">
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

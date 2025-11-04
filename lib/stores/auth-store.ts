@@ -2,11 +2,15 @@
 
 import { create } from 'zustand';
 import type { Session, Subscription, User } from '@supabase/supabase-js';
-import { supabase } from '../../supabase/supabase.config';
+import { supabase } from '@/lib/supabase/client';
 
-type SignUpResult = Awaited<ReturnType<typeof supabase.auth.signUp>>;
-type SignInResult = Awaited<ReturnType<typeof supabase.auth.signInWithPassword>>;
-type OAuthResult = Awaited<ReturnType<typeof supabase.auth.signInWithOAuth>>;
+export type AuthSignUpResult = Awaited<ReturnType<typeof supabase.auth.signUp>>;
+export type AuthSignInResult = Awaited<
+  ReturnType<typeof supabase.auth.signInWithPassword>
+>;
+export type AuthOAuthResult = Awaited<
+  ReturnType<typeof supabase.auth.signInWithOAuth>
+>;
 
 interface AuthState {
   user: User | null;
@@ -20,10 +24,12 @@ interface AuthState {
     email: string,
     password: string,
     userMetadata?: Record<string, unknown>
-  ) => Promise<SignUpResult>;
-  signIn: (email: string, password: string) => Promise<SignInResult>;
+  ) => Promise<AuthSignUpResult>;
+  signIn: (email: string, password: string) => Promise<AuthSignInResult>;
   signOut: () => Promise<void>;
-  signInWithProvider: (provider: 'google' | 'github' | 'facebook') => Promise<OAuthResult>;
+  signInWithProvider: (
+    provider: 'google' | 'github' | 'facebook',
+  ) => Promise<AuthOAuthResult>;
   clearError: () => void;
 }
 

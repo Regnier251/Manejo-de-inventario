@@ -28,7 +28,8 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
-, "app/styles/variables.tsx", "app/providers"  ],
+    "**/*.mts",
+    "app/providers.tsx"
+  ],
   "exclude": ["node_modules"]
 }

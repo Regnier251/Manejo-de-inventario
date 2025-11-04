@@ -1,6 +1,6 @@
 "use client";
-import { Home } from '../pages/Home';
+import { HomeContent } from '@/components/dashboard/HomeContent';
 
 export default function DashboardHome() {
-  return <Home />;
+  return <HomeContent />;
 }
