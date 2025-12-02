@@ -43,7 +43,7 @@ export default function DashboardLayout({
       <div className="w-full flex-none border-b border-gray-200 md:w-64 md:border-b-0 md:border-r dark:border-gray-800">
         <SideNav />
       </div>
-      <div className="grow overflow-y-auto p-6 md:p-12">{children}</div>
+      <div className="grow">{children}</div>
     </div>
   );
 }

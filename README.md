@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Inventarios WebApp
 
-## Getting Started
+Aplicación web para gestionar inventarios construida íntegramente con Next.js (App Router). El frontend consume handlers internos (`app/api`) que manejan autenticación con JWT y recursos de empresa usando un almacenamiento en memoria pensado para pruebas locales.
 
-First, run the development server:
+### Tecnologías
+- Next.js 16, React 19, TailwindCSS 4
+- Zustand para el estado del usuario
+- Handlers de Next.js para la API con JSON Web Tokens
 
+### Requisitos
+- Node.js 18 o superior
+- npm (o yarn/pnpm/bun) para administrar dependencias
+
+### Puesta en marcha
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+La aplicación queda disponible en `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Estructura principal
+- `app/` páginas, layouts y handlers de la API
+- `lib/api/` utilidades para consumir la API interna
+- `lib/stores/` stores de Zustand (autenticación y registro)
+- `public/` recursos estáticos
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Próximos pasos sugeridos
+- Sustituir el almacenamiento en memoria por una base de datos real (ej. SQL Server + Prisma)
+- Proteger el secreto de JWT mediante variables de entorno (`AUTH_SECRET`)
+- Añadir pruebas automatizadas y pipeline de despliegue
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Quick Overview (EN)
+- `app/(auth)` → login/register screens connected to auth store.
+- `lib/stores/auth-store.ts` → keeps JWT + user info in localStorage.
+- `app/api/auth/*` → handles register, login, me; tokens are HMAC (HS256).
+- `lib/server/data-store.ts` → in-memory users/companies (reset on restart).
+- `app/api/company/me` → secured endpoint to read/update company profile.
+- `lib/api/client.ts` → helper to call API routes with optional bearer token.
+- Set `AUTH_SECRET` env var in production.

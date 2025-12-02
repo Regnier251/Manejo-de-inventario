@@ -13,9 +13,9 @@ export default function SideNav() {
 
   const links = [
     { name: 'Inicio', href: '/', icon: '🏠' },
-    { name: 'Dashboard', href: '/dashboard', icon: '📊' },
     { name: 'Kardex', href: '/kardex', icon: '📇' },
     { name: 'Reportes', href: '/report', icon: '📈' },
+    { name: 'Company', href: '/company', icon: '📊' },
     { name: 'Configuración', href: '/settings', icon: '⚙️' },
   ];
 

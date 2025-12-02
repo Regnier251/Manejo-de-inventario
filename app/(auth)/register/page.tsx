@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { RegisterForm } from '@/components/auth/RegisterForm';
+import { RegisterForm } from '@/components/RegisterForm';
 import useAuthStore from '@/lib/stores/auth-store';
 
 export default function RegisterPage() {
